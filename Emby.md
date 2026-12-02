@@ -19,8 +19,7 @@
 
 ```dotenv
 SIDECAR_ANIME365_BASE_URL=https://smotret-anime.app
-SIDECAR_ANIME365_LOGIN=user@example.com
-SIDECAR_ANIME365_PASSWORD=qwerty
+SIDECAR_ANIME365_ACCESS_TOKEN=your_anime365_access_token
 SIDECAR_EMBY_BASE_URL=http://localhost:8096/emby
 SIDECAR_EMBY_API_KEY=your-api-key
 SIDECAR_EMBY_LIBRARY_ID=3
@@ -28,7 +27,7 @@ SIDECAR_EMBY_USER_ID=aaaaaaaaaaaa4aaa8aaaaaaaaaaaaaaa
 SIDECAR_LIBRARY_DIRECTORY=D:\anime365-emby
 ```
 
-Замените логин и пароль Anime 365, API-ключ и идентификаторы своими значениями. Путь в `SIDECAR_LIBRARY_DIRECTORY` должен совпадать с каталогом, который вы добавили в медиатеку. Emby выбирается по умолчанию. Переменные `SIDECAR_JELLYFIN_*` для этого экземпляра задавать нельзя.
+Получите [токен Anime 365](Переменные-окружения#sidecar_anime365_access_token) и подставьте его вместе со своими API-ключом и идентификаторами. Путь в `SIDECAR_LIBRARY_DIRECTORY` должен совпадать с каталогом, который вы добавили в медиатеку. Emby выбирается по умолчанию. Переменные `SIDECAR_JELLYFIN_*` для этого экземпляра задавать нельзя.
 
 Нажмите **Install**, затем **Start**. При проблемах откройте вкладку **Console** в Servy Manager. Для сохранения логов на диск задайте **Stdout File Path** и **Stderr File Path** на вкладке **Logging**.
 
@@ -69,8 +68,7 @@ services:
     user: "1000:1000"
     environment:
       SIDECAR_ANIME365_BASE_URL: https://smotret-anime.app
-      SIDECAR_ANIME365_LOGIN: user@example.com
-      SIDECAR_ANIME365_PASSWORD: qwerty
+      SIDECAR_ANIME365_ACCESS_TOKEN: your_anime365_access_token
       SIDECAR_EMBY_API_KEY: d505e9041faf4447935aedd336224b05
       SIDECAR_EMBY_BASE_URL: http://emby:8096/emby
       SIDECAR_EMBY_LIBRARY_ID: 3
@@ -95,7 +93,7 @@ Emby использует UID/GID из переменных `UID`, `GID` и `GID
 1. Откройте `http://localhost:8096` на компьютере с Docker или `http://<адрес-сервера>:8096` с другого устройства. Пройдите мастер настройки и создайте пользователя для просмотра.
 2. Создайте медиатеку «Anime 365» с типом «ТВ-шоу» и каталогом `/mnt/anime365`. В настройках медиатеки отключите все флажки и переключатели, кроме «Включить отслеживание в реальном времени» и «Эпизод отборщики рисунков» (Image Capture).
 3. Получите API-ключ и идентификаторы по инструкции ниже. Подставьте их в `SIDECAR_EMBY_API_KEY`, `SIDECAR_EMBY_LIBRARY_ID` и `SIDECAR_EMBY_USER_ID` в `compose.yaml`.
-4. Укажите свои логин и пароль Anime 365 в `SIDECAR_ANIME365_LOGIN` и `SIDECAR_ANIME365_PASSWORD`. Сохраните файл и запустите сайдкар:
+4. Получите [токен Anime 365](Переменные-окружения#sidecar_anime365_access_token) и укажите его в `SIDECAR_ANIME365_ACCESS_TOKEN`. Сохраните файл и запустите сайдкар:
 
 ```sh
 docker compose up -d sidecar

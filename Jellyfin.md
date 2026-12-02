@@ -20,8 +20,7 @@
 ```dotenv
 SIDECAR_MEDIA_SERVER=jellyfin
 SIDECAR_ANIME365_BASE_URL=https://smotret-anime.app
-SIDECAR_ANIME365_LOGIN=user@example.com
-SIDECAR_ANIME365_PASSWORD=qwerty
+SIDECAR_ANIME365_ACCESS_TOKEN=your_anime365_access_token
 SIDECAR_JELLYFIN_BASE_URL=http://localhost:8096
 SIDECAR_JELLYFIN_API_KEY=your-api-key
 SIDECAR_JELLYFIN_LIBRARY_ID=11111111222233334444555555555555
@@ -29,7 +28,7 @@ SIDECAR_JELLYFIN_USER_ID=aaaaaaaaaaaa4aaa8aaaaaaaaaaaaaaa
 SIDECAR_LIBRARY_DIRECTORY=D:\anime365-jellyfin
 ```
 
-Замените логин и пароль Anime 365, API-ключ и идентификаторы своими значениями. Путь в `SIDECAR_LIBRARY_DIRECTORY` должен совпадать с каталогом, который вы добавили в медиатеку. Для Jellyfin обязательно укажите `SIDECAR_MEDIA_SERVER=jellyfin`. Переменные `SIDECAR_EMBY_*` для этого экземпляра задавать нельзя.
+Получите [токен Anime 365](Переменные-окружения#sidecar_anime365_access_token) и подставьте его вместе со своими API-ключом и идентификаторами. Путь в `SIDECAR_LIBRARY_DIRECTORY` должен совпадать с каталогом, который вы добавили в медиатеку. Для Jellyfin обязательно укажите `SIDECAR_MEDIA_SERVER=jellyfin`. Переменные `SIDECAR_EMBY_*` для этого экземпляра задавать нельзя.
 
 Нажмите **Install**, затем **Start**. При проблемах откройте вкладку **Console** в Servy Manager. Для сохранения логов на диск задайте **Stdout File Path** и **Stderr File Path** на вкладке **Logging**.
 
@@ -69,8 +68,7 @@ services:
     environment:
       SIDECAR_MEDIA_SERVER: jellyfin
       SIDECAR_ANIME365_BASE_URL: https://smotret-anime.app
-      SIDECAR_ANIME365_LOGIN: user@example.com
-      SIDECAR_ANIME365_PASSWORD: qwerty
+      SIDECAR_ANIME365_ACCESS_TOKEN: your_anime365_access_token
       SIDECAR_JELLYFIN_BASE_URL: http://jellyfin:8096
       SIDECAR_JELLYFIN_API_KEY: your-api-key
       SIDECAR_JELLYFIN_LIBRARY_ID: "11111111222233334444555555555555"
@@ -95,7 +93,7 @@ docker compose up -d jellyfin
 1. Откройте `http://localhost:8096` на компьютере с Docker или `http://<адрес-сервера>:8096` с другого устройства. Пройдите мастер настройки и создайте пользователя для просмотра.
 2. Создайте медиатеку «Anime 365» с типом «Сериалы» и каталогом `/mnt/anime365`. Отключите автоматическую загрузку текстовых метаданных, которыми управляет сайдкар. Извлечение кадров и загрузку изображений при необходимости можно оставить включёнными. В медиатеке должен быть ровно один каталог.
 3. Получите API-ключ и идентификаторы по инструкции ниже. Подставьте их в `SIDECAR_JELLYFIN_API_KEY`, `SIDECAR_JELLYFIN_LIBRARY_ID` и `SIDECAR_JELLYFIN_USER_ID` в `compose.yaml`.
-4. Укажите свои логин и пароль Anime 365 в `SIDECAR_ANIME365_LOGIN` и `SIDECAR_ANIME365_PASSWORD`. Сохраните файл и запустите сайдкар:
+4. Получите [токен Anime 365](Переменные-окружения#sidecar_anime365_access_token) и укажите его в `SIDECAR_ANIME365_ACCESS_TOKEN`. Сохраните файл и запустите сайдкар:
 
 ```sh
 docker compose up -d sidecar
